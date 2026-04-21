@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Екстрені служби</title>
+
+<style>
+body {
+  font-family: Arial;
+  background: #f5f5f5;
+  margin: 0;
+}
+.header {
+  background: #ff3b30;
+  color: white;
+  padding: 15px;
+  font-size: 20px;
+}
+.card {
+  background: white;
+  margin: 10px;
+  padding: 15px;
+  border-radius: 10px;
+}
+.btn {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 8px 12px;
+  background: #007aff;
+  color: white;
+  text-decoration: none;
+  border-radius: 6px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">🚨 Екстрені служби</div>
+<div id="app"></div>
+
+<script>
+const sheetID = "ТУТ_ВСТАВ_ID_ТАБЛИЦІ";
+const url = `https://opensheet.elk.sh/${sheetID}/Sheet1`;
+
+fetch(url)
+  .then(res => res.json())
+  .then(data => {
+    const app = document.getElementById("app");
+
+    data.forEach(item => {
+      app.innerHTML += `
+        <div class="card">
+          <b>${item["Назва"]}</b><br>
+          ${item["Опис"]}<br>
+          <a class="btn" href="tel:${item["Телефон"]}">📞 Подзвонити</a>
+          <a class="btn" href="${item["Сайт"]}" target="_blank">🌐 Сайт</a>
+        </div>
+      `;
+    });
+  });
+</script>
+
+</body>
+</html>
